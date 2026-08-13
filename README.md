@@ -63,7 +63,7 @@ Employee Payslip/
 │   ├── urls.py
 │   └── views.py
 │
-├── Employee_Payslip/
+├── config/
 │   ├── settings.py
 │   ├── urls.py
 │   ├── asgi.py
