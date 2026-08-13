@@ -7,126 +7,309 @@ Dashboard
 
 {% block content %}
 
-<!-- Dashboard Header -->
+<style>
+    .dashboard-page {
+        padding: 20px 0 40px;
+    }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+    /* Dashboard Header */
 
-    <div>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+    }
 
-        <h1 class="mb-1">
-            Dashboard
-        </h1>
+    .dashboard-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 5px;
+    }
 
-        {% if user.is_authenticated %}
-            <p class="text-muted mb-0">
-                Welcome, {{ user.username }}
-            </p>
-        {% endif %}
+    .dashboard-welcome {
+        color: #6c757d;
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .dashboard-welcome strong {
+        color: #212529;
+    }
+
+
+    /* Dashboard Cards */
+
+    .dashboard-card {
+        position: relative;
+        height: 100%;
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.25s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
+    }
+
+
+    /* Card Top Accent */
+
+    .card-accent {
+        height: 5px;
+        width: 100%;
+    }
+
+    .employees-accent {
+        background: #0d6efd;
+    }
+
+    .payslip-accent {
+        background: #198754;
+    }
+
+    .history-accent {
+        background: #0dcaf0;
+    }
+
+
+    .dashboard-card-body {
+        padding: 30px;
+    }
+
+
+    /* Icons */
+
+    .dashboard-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .employees-icon {
+        background: #e7f0ff;
+    }
+
+    .payslip-icon {
+        background: #e8f7ef;
+    }
+
+    .history-icon {
+        background: #e7faff;
+    }
+
+
+    /* Card Text */
+
+    .dashboard-card h5 {
+        font-size: 1.2rem;
+        font-weight: 650;
+        color: #212529;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-card p {
+        color: #6c757d;
+        line-height: 1.6;
+        min-height: 52px;
+        margin-bottom: 25px;
+    }
+
+
+    /* Buttons */
+
+    .dashboard-btn {
+        border-radius: 9px;
+        padding: 9px 18px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .dashboard-btn:hover {
+        transform: translateY(-1px);
+    }
+
+
+    /* Responsive */
+
+    @media (max-width: 767px) {
+
+        .dashboard-page {
+            padding-top: 10px;
+        }
+
+        .dashboard-header {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-title {
+            font-size: 1.7rem;
+        }
+
+        .dashboard-card-body {
+            padding: 25px;
+        }
+
+    }
+</style>
+
+
+<div class="dashboard-page">
+
+    <!-- Dashboard Header -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1 class="dashboard-title">
+                Dashboard
+            </h1>
+
+            {% if user.is_authenticated %}
+
+                <p class="dashboard-welcome">
+                    Welcome back,
+                    <strong>{{ user.username }}</strong>
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Cards -->
+
+    <div class="row g-4">
+
+
+        <!-- Employees -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-accent employees-accent"></div>
+
+                <div class="dashboard-card-body">
+
+                    <div class="dashboard-icon employees-icon">
+                        👥
+                    </div>
+
+                    <h5>
+                        Employees
+                    </h5>
+
+                    <p>
+                        Manage employee information, salary details,
+                        and employee records.
+                    </p>
+
+                    <a
+                        href="{% url 'employee_list' %}"
+                        class="btn btn-primary dashboard-btn"
+                    >
+                        View Employees
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Generate Payslip -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-accent payslip-accent"></div>
+
+                <div class="dashboard-card-body">
+
+                    <div class="dashboard-icon payslip-icon">
+                        💰
+                    </div>
+
+                    <h5>
+                        Generate Payslip
+                    </h5>
+
+                    <p>
+                        Generate a new monthly payslip for an
+                        employee quickly and easily.
+                    </p>
+
+                    <a
+                        href="{% url 'payslip_create' %}"
+                        class="btn btn-success dashboard-btn"
+                    >
+                        Generate Payslip
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Payslip History -->
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-accent history-accent"></div>
+
+                <div class="dashboard-card-body">
+
+                    <div class="dashboard-icon history-icon">
+                        📋
+                    </div>
+
+                    <h5>
+                        Payslip History
+                    </h5>
+
+                    <p>
+                        View previously generated payslips
+                        and employee salary history.
+                    </p>
+
+                    <a
+                        href="{% url 'payslip_list' %}"
+                        class="btn btn-info text-white dashboard-btn"
+                    >
+                        View History
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
     </div>
 
 </div>
-
-
-<!-- Dashboard Cards -->
-
-<div class="row g-4">
-
-
-    <!-- Employees Card -->
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Employees
-                </h5>
-
-                <p class="card-text text-muted">
-                    Manage employee information, salary details,
-                    and employee records.
-                </p>
-
-                <a
-                    href="{% url 'employee_list' %}"
-                    class="btn btn-primary"
-                >
-                    View Employees
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Generate Payslip Card -->
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Generate Payslip
-                </h5>
-
-                <p class="card-text text-muted">
-                    Generate a new monthly payslip for an employee.
-                </p>
-
-                <a
-                    href="{% url 'payslip_create' %}"
-                    class="btn btn-success"
-                >
-                    Generate Payslip
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Payslip History Card -->
-
-    <div class="col-md-4">
-
-        <div class="card shadow-sm h-100">
-
-            <div class="card-body">
-
-                <h5 class="card-title">
-                    Payslip History
-                </h5>
-
-                <p class="card-text text-muted">
-                    View previously generated payslips
-                    and salary history.
-                </p>
-
-                <a
-                    href="{% url 'payslip_list' %}"
-                    class="btn btn-info"
-                >
-                    View Payslip History
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-
 
 {% endblock %}
-

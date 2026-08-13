@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Employee, Payslip
-from .forms import EmployeeForm, PayslipForm
+from .forms import EmployeeForm, PayslipForm, RegisterForm
 from .services import create_payslip
 from .services import calculate_salary
 
@@ -40,6 +40,34 @@ def login_view(request):
         request,
         "employees/login.html"
     )
+
+def register_view(request):
+
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
+    if request.method == "POST":
+
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect("login")
+
+    else:
+
+        form = RegisterForm()
+
+    return render(
+        request,
+        "employees/register.html",
+        {
+            "form": form
+        }
+    )
+
 
 def logout_view(request):
 

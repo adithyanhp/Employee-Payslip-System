@@ -6,70 +6,238 @@ Login
 
 {% block content %}
 
-<div class="row justify-content-center">
+<style>
+    .login-page {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+    }
 
-    <div class="col-md-5">
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    }
 
-        <div class="card shadow-sm">
+    .login-header {
+        padding: 30px 30px 25px;
+        text-align: center;
+        background: linear-gradient(135deg, #212529, #343a40);
+        color: white;
+    }
 
-            <div class="card-header bg-dark text-white">
-                <h4 class="mb-0">
-                    Login
-                </h4>
+    .login-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.12);
+        font-size: 28px;
+    }
+
+    .login-header h2 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .login-header p {
+        margin: 8px 0 0;
+        color: #ced4da;
+        font-size: 14px;
+    }
+
+    .login-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #343a40;
+        margin-bottom: 8px;
+    }
+
+    .input-group-modern {
+        position: relative;
+    }
+
+    .input-group-modern .form-control {
+        height: 48px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        padding-left: 15px;
+        transition: all 0.2s ease;
+    }
+
+    .input-group-modern .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.10);
+    }
+
+    .login-btn {
+        height: 48px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(13, 110, 253, 0.25);
+    }
+
+    .register-section {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+        text-align: center;
+    }
+
+    .register-section p {
+        margin-bottom: 8px;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .register-link {
+        text-decoration: none;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+    .register-link:hover {
+        text-decoration: underline;
+    }
+
+    .alert {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <!-- Header -->
+
+        <div class="login-header">
+
+            <div class="login-icon">
+                🔐
             </div>
 
-            <div class="card-body">
+            <h2>Welcome Back</h2>
 
-                {% if error %}
-                    <div class="alert alert-danger">
-                        {{ error }}
-                    </div>
-                {% endif %}
+            <p>
+                Sign in to your Employee Payslip account
+            </p>
 
-                <form method="post">
+        </div>
 
-                    {% csrf_token %}
 
-                    <div class="mb-3">
+        <!-- Body -->
 
-                        <label class="form-label">
-                            Username
-                        </label>
+        <div class="login-body">
+
+            {% if error %}
+
+                <div class="alert alert-danger mb-4">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <!-- Username -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Username
+                    </label>
+
+                    <div class="input-group-modern">
 
                         <input
                             type="text"
                             name="username"
                             class="form-control"
+                            placeholder="Enter your username"
+                            autocomplete="username"
                             required
                         >
 
                     </div>
 
+                </div>
 
-                    <div class="mb-3">
 
-                        <label class="form-label">
-                            Password
-                        </label>
+                <!-- Password -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-group-modern">
 
                         <input
                             type="password"
                             name="password"
                             class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
                             required
                         >
 
                     </div>
 
+                </div>
 
-                    <button
-                        type="submit"
-                        class="btn btn-primary w-100"
-                    >
-                        Login
-                    </button>
 
-                </form>
+                <!-- Login Button -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100 login-btn"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- Register -->
+
+            <div class="register-section">
+
+                <p>
+                    Don't have an account?
+                </p>
+
+                <a
+                    href="{% url 'register' %}"
+                    class="register-link"
+                >
+                    Create a new account
+                </a>
 
             </div>
 
