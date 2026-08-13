@@ -53,9 +53,11 @@ Employee Payslip/
 │   │       ├── employee_form.html
 │   │       ├── employee_detail.html
 │   │       ├── employee_confirm_delete.html
+│   │       ├── login.html
 │   │       ├── payslip_list.html
 │   │       ├── payslip_form.html
-│   │       └── payslip_detail.html
+│   │       ├── payslip_detail.html
+│   │       └── register.html
 │   │
 │   ├── forms.py
 │   ├── models.py
