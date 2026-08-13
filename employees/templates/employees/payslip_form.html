@@ -1,0 +1,138 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Generate Payslip
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>
+            Generate Payslip
+        </h1>
+
+        <a
+            href="{% url 'payslip_list' %}"
+            class="btn btn-secondary"
+        >
+            Payslips
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Employee
+                    </label>
+
+                    {{ form.employee }}
+
+                    {% for error in form.employee.errors %}
+
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Month
+                    </label>
+
+                    {{ form.month }}
+
+                    {% for error in form.month.errors %}
+
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Year
+                    </label>
+
+                    {{ form.year }}
+
+                    {% for error in form.year.errors %}
+
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Leave Days
+                    </label>
+
+                    {{ form.leave_days }}
+
+                    {% for error in form.leave_days.errors %}
+
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Generate Payslip
+                </button>
+
+                <a
+                    href="{% url 'employee_list' %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

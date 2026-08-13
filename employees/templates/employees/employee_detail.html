@@ -1,0 +1,259 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Employee Details
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>
+        Employee Details
+    </h1>
+
+    <a
+        href="{% url 'employee_list' %}"
+        class="btn btn-secondary"
+    >
+        Back to Employees
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h4 class="mb-0">
+            {{ employee.name }}
+        </h4>
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <!-- Employee Information -->
+
+            <div class="col-md-6">
+
+                <h5 class="mb-3">
+                    Employee Information
+                </h5>
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Employee ID</th>
+                        <td>
+                            {{ employee.employee_id }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Name</th>
+                        <td>
+                            {{ employee.name }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Designation</th>
+                        <td>
+                            {{ employee.designation }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Joining Date</th>
+                        <td>
+                            {{ employee.joining_date }}
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <!-- Salary Information -->
+
+            <div class="col-md-6">
+
+                <h5 class="mb-3">
+                    Salary Information
+                </h5>
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Basic Salary</th>
+                        <td>
+                            ₹{{ employee.basic_salary }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>HRA</th>
+                        <td>
+                            {{ employee.hra_percentage }}%
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>DA</th>
+                        <td>
+                            {{ employee.da_percentage }}%
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Other Allowance</th>
+                        <td>
+                            {{ employee.other_allowance_percentage }}%
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>ESI</th>
+                        <td>
+                            {{ employee.esi_percentage }}%
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>PF</th>
+                        <td>
+                            {{ employee.pf_percentage }}%
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="mt-3">
+
+            <a
+                href="{% url 'employee_update' employee.id %}"
+                class="btn btn-warning"
+            >
+                Edit Employee
+            </a>
+
+            <a
+                href="{% url 'employee_delete' employee.id %}"
+                class="btn btn-danger"
+            >
+                Delete Employee
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<div class="mt-4">
+
+    <h4 class="mb-3">
+        Payslip History
+    </h4>
+
+    {% if payslips %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Gross Salary</th>
+                    <th>Total Deductions</th>
+                    <th>Net Salary</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for payslip in payslips %}
+
+                <tr>
+
+                    <td>
+                        {{ payslip.month_name }}
+                    </td>
+
+                    <td>
+                        {{ payslip.year }}
+                    </td>
+
+                    <td>
+                        ₹{{ payslip.gross_salary }}
+                    </td>
+
+                    <td>
+                        ₹{{ payslip.total_deductions }}
+                    </td>
+
+                    <td class="fw-bold">
+                        ₹{{ payslip.net_salary }}
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'payslip_detail' payslip.id %}"
+                            class="btn btn-sm btn-info"
+                        >
+                            View
+                        </a>
+
+                        <a
+                            href="{% url 'payslip_detail' payslip.id %}"
+                            target="_blank"
+                            class="btn btn-sm btn-secondary"
+                        >
+                            Print
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        No payslips generated for this employee.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,278 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Payslip - {{ payslip.employee.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 no-print">
+
+    <h1>Payslip</h1>
+
+    <div>
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.print()"
+        >
+            Print Payslip
+        </button>
+
+        <a
+            href="{% url 'payslip_list' %}"
+            class="btn btn-secondary"
+        >
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body p-5">
+
+        <!-- Company Header -->
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold">
+                ABC TECHNOLOGIES
+            </h2>
+
+            <h4>
+                PAYSLIP
+            </h4>
+
+            <h5>
+                {{ payslip.month_name }} {{ payslip.year }}
+            </h5>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- Employee Information -->
+
+        <h5 class="fw-bold mb-3">
+            Employee Information
+        </h5>
+
+        <div class="row mb-4">
+
+            <div class="col-md-6">
+
+                <p>
+                    <strong>Employee ID:</strong>
+                    {{ payslip.employee.employee_id }}
+                </p>
+
+                <p>
+                    <strong>Employee Name:</strong>
+                    {{ payslip.employee.name }}
+                </p>
+
+                <p>
+                    <strong>Designation:</strong>
+                    {{ payslip.employee.designation }}
+                </p>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <p>
+                    <strong>Joining Date:</strong>
+                    {{ payslip.employee.joining_date|date:"d F Y" }}
+                </p>
+
+                <p>
+                    <strong>Basic Salary:</strong>
+                    ₹{{ payslip.employee.basic_salary }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- Attendance -->
+
+        <h5 class="fw-bold mb-3">
+            Attendance
+        </h5>
+
+        <table class="table table-bordered">
+
+            <tbody>
+
+                <tr>
+                    <th>Total Days</th>
+                    <td>{{ payslip.total_days }}</td>
+                </tr>
+
+                <tr>
+                    <th>Leave Days</th>
+                    <td>{{ payslip.leave_days }}</td>
+                </tr>
+
+                <tr>
+                    <th>Paid Days</th>
+                    <td>{{ paid_days }}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <hr>
+
+
+        <!-- Earnings -->
+
+        <h5 class="fw-bold mb-3">
+            Earnings
+        </h5>
+
+        <table class="table table-bordered">
+
+            <tbody>
+
+                <tr>
+                    <th>Adjusted Basic Salary</th>
+                    <td>₹{{ payslip.adjusted_basic }}</td>
+                </tr>
+
+                <tr>
+                    <th>HRA</th>
+                    <td>₹{{ payslip.hra }}</td>
+                </tr>
+
+                <tr>
+                    <th>DA</th>
+                    <td>₹{{ payslip.da }}</td>
+                </tr>
+
+                <tr>
+                    <th>Other Allowance</th>
+                    <td>₹{{ payslip.other_allowance }}</td>
+                </tr>
+
+                <tr class="fw-bold">
+                    <th>Gross Salary</th>
+                    <td>₹{{ payslip.gross_salary }}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <hr>
+
+
+        <!-- Deductions -->
+
+        <h5 class="fw-bold mb-3">
+            Deductions
+        </h5>
+
+        <table class="table table-bordered">
+
+            <tbody>
+
+                <tr>
+                    <th>PF</th>
+                    <td>₹{{ payslip.pf }}</td>
+                </tr>
+
+                <tr>
+                    <th>ESI</th>
+                    <td>₹{{ payslip.esi }}</td>
+                </tr>
+
+                <tr class="fw-bold">
+                    <th>Total Deductions</th>
+                    <td>₹{{ payslip.total_deductions }}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <hr>
+
+
+        <!-- Net Salary -->
+
+        <div class="text-end mt-4">
+
+            <h3 class="fw-bold">
+                Net Salary:
+                ₹{{ payslip.net_salary }}
+            </h3>
+
+        </div>
+
+
+        <div class="row mt-5">
+
+            <div class="col-6">
+                Employee Signature
+            </div>
+
+            <div class="col-6 text-end">
+                Authorized Signature
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+@media print {
+
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+}
+
+</style>
+
+
+{% if request.GET.print %}
+<script>
+    window.addEventListener("load", function () {
+        window.print();
+    });
+</script>
+{% endif %}
+
+
+{% endblock %}

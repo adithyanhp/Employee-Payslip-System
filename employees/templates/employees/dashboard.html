@@ -1,0 +1,132 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Dashboard Header -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="mb-1">
+            Dashboard
+        </h1>
+
+        {% if user.is_authenticated %}
+            <p class="text-muted mb-0">
+                Welcome, {{ user.username }}
+            </p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- Dashboard Cards -->
+
+<div class="row g-4">
+
+
+    <!-- Employees Card -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Employees
+                </h5>
+
+                <p class="card-text text-muted">
+                    Manage employee information, salary details,
+                    and employee records.
+                </p>
+
+                <a
+                    href="{% url 'employee_list' %}"
+                    class="btn btn-primary"
+                >
+                    View Employees
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Generate Payslip Card -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Generate Payslip
+                </h5>
+
+                <p class="card-text text-muted">
+                    Generate a new monthly payslip for an employee.
+                </p>
+
+                <a
+                    href="{% url 'payslip_create' %}"
+                    class="btn btn-success"
+                >
+                    Generate Payslip
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Payslip History Card -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Payslip History
+                </h5>
+
+                <p class="card-text text-muted">
+                    View previously generated payslips
+                    and salary history.
+                </p>
+
+                <a
+                    href="{% url 'payslip_list' %}"
+                    class="btn btn-info"
+                >
+                    View Payslip History
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
+

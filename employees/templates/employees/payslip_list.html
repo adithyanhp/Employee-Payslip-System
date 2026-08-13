@@ -1,0 +1,118 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Payslip History
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>Payslip History</h1>
+
+    <a
+        href="{% url 'payslip_create' %}"
+        class="btn btn-primary"
+    >
+        + Generate Payslip
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        {% if payslips %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Employee</th>
+                        <th>Employee ID</th>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Gross Salary</th>
+                        <th>Net Salary</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for payslip in payslips %}
+
+                    <tr>
+
+                        <td>
+                            {{ payslip.employee.name }}
+                        </td>
+
+                        <td>
+                            {{ payslip.employee.employee_id }}
+                        </td>
+
+                        <td>
+                            {{ payslip.month_name }}
+                        </td>
+
+                        <td>
+                            {{ payslip.year }}
+                        </td>
+
+                        <td>
+                            ₹{{ payslip.gross_salary }}
+                        </td>
+
+                        <td class="fw-bold">
+                            ₹{{ payslip.net_salary }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'payslip_detail' payslip.id %}"
+                                class="btn btn-sm btn-info"
+                            >
+                                View
+                            </a>
+
+                            <a
+                                href="{% url 'payslip_detail' payslip.id %}?print=1"
+                                class="btn btn-sm btn-secondary"
+                            >
+                                Print
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-info">
+            No payslips have been generated yet.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+

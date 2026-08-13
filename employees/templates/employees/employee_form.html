@@ -1,0 +1,281 @@
+{% extends "employees/base.html" %}
+
+{% block title %}
+Add Employee
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>
+
+        {% if employee %}
+            Edit Employee
+        {% else %}
+            Add Employee
+        {% endif %}
+
+    </h1>
+
+    <a
+        href="{% url 'employee_list' %}"
+        class="btn btn-secondary"
+    >
+        Back to Employees
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- Employee ID -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Employee ID
+                </label>
+
+                {{ form.employee_id }}
+
+                {% if form.employee_id.errors %}
+                    <div class="text-danger">
+                        {{ form.employee_id.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Employee Name -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Employee Name
+                </label>
+
+                {{ form.name }}
+
+                {% if form.name.errors %}
+                    <div class="text-danger">
+                        {{ form.name.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Designation -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Designation
+                </label>
+
+                {{ form.designation }}
+
+                {% if form.designation.errors %}
+                    <div class="text-danger">
+                        {{ form.designation.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Joining Date -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Joining Date
+                </label>
+
+                {{ form.joining_date }}
+
+                {% if form.joining_date.errors %}
+                    <div class="text-danger">
+                        {{ form.joining_date.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <hr>
+
+            <h5 class="mb-3">
+                Salary Details
+            </h5>
+
+
+            <!-- Basic Salary -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Basic Salary
+                </label>
+
+                {{ form.basic_salary }}
+
+                {% if form.basic_salary.errors %}
+                    <div class="text-danger">
+                        {{ form.basic_salary.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- HRA -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    HRA (%)
+                </label>
+
+                {{ form.hra_percentage }}
+
+                {% if form.hra_percentage.errors %}
+                    <div class="text-danger">
+                        {{ form.hra_percentage.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- DA -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    DA (%)
+                </label>
+
+                {{ form.da_percentage }}
+
+                {% if form.da_percentage.errors %}
+                    <div class="text-danger">
+                        {{ form.da_percentage.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Other Allowance -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Other Allowance (%)
+                </label>
+
+                {{ form.other_allowance_percentage }}
+
+                {% if form.other_allowance_percentage.errors %}
+                    <div class="text-danger">
+                        {{ form.other_allowance_percentage.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <hr>
+
+            <h5 class="mb-3">
+                Deductions
+            </h5>
+
+
+            <!-- ESI -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    ESI (%)
+                </label>
+
+                {{ form.esi_percentage }}
+
+                {% if form.esi_percentage.errors %}
+                    <div class="text-danger">
+                        {{ form.esi_percentage.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- PF -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    PF (%)
+                </label>
+
+                {{ form.pf_percentage }}
+
+                {% if form.pf_percentage.errors %}
+                    <div class="text-danger">
+                        {{ form.pf_percentage.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+
+                {% if employee %}
+                    Update Employee
+                {% else %}
+                    Save Employee
+                {% endif %}
+
+            </button>
+
+            <a
+                href="{% url 'employee_list' %}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
