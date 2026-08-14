@@ -85,7 +85,8 @@ def dashboard(request):         #view to display the dashboard with summary info
 @login_required
 def employee_list(request):         #view to display the list of all employees
 
-    employees = Employee.objects.all()
+    # employees = Employee.objects.all()
+    employees = Employee.objects.all().order_by('employee_id')
 
     return render(
         request,

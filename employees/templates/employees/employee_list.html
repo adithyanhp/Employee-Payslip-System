@@ -4,120 +4,679 @@
 Employees
 {% endblock %}
 
-
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<style>
+    /* ================================
+       PAGE
+    ================================= */
 
-    <h1>
-        Employees
-    </h1>
-
-    <a
-        href="{% url 'employee_create' %}"
-        class="btn btn-primary"
-    >
-        + Add Employee
-    </a>
-
-</div>
+    .employees-page {
+        padding: 10px 0 50px;
+    }
 
 
-<div class="card shadow-sm">
+    /* ================================
+       HEADER
+    ================================= */
 
-    <div class="card-body">
+    .employees-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
 
-        {% if employees %}
+    .employees-title {
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        color: #111827;
+        margin: 0;
+    }
 
-        <div class="table-responsive">
-
-            <table class="table table-bordered table-hover">
-
-                <thead class="table-dark">
-
-                    <tr>
-                        <th>Employee ID</th>
-                        <th>Name</th>
-                        <th>Designation</th>
-                        <th>Basic Salary</th>
-                        <th>Actions</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for employee in employees %}
-
-                    <tr>
-
-                        <td>
-                            {{ employee.employee_id }}
-                        </td>
-
-                        <td>
-                            {{ employee.name }}
-                        </td>
-
-                        <td>
-                            {{ employee.designation }}
-                        </td>
-
-                        <td>
-                            ₹{{ employee.basic_salary }}
-                        </td>
-
-                        <td>
-
-                            <!-- View -->
-                            <a
-                                href="{% url 'employee_detail' employee.id %}"
-                                class="btn btn-sm btn-info"
-                            >
-                                View
-                            </a>
+    .employees-subtitle {
+        color: #6b7280;
+        font-size: 14px;
+        margin: 6px 0 0;
+    }
 
 
-                            <!-- Edit -->
-                            <a
-                                href="{% url 'employee_update' employee.id %}"
-                                class="btn btn-sm btn-warning"
-                            >
-                                Edit
-                            </a>
+    /* ================================
+       ADD EMPLOYEE BUTTON
+    ================================= */
+
+    .add-employee-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+
+        padding: 10px 17px;
+
+        border: none;
+        border-radius: 10px;
+
+        font-size: 14px;
+        font-weight: 600;
+
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .add-employee-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.22);
+    }
 
 
-                            <!-- Delete -->
-                            <a
-                                href="{% url 'employee_delete' employee.id %}"
-                                class="btn btn-sm btn-danger"
-                            >
-                                Delete
-                            </a>
+    /* ================================
+       MAIN CARD
+    ================================= */
 
-                        </td>
+    .employees-card {
+        background: #ffffff;
 
-                    </tr>
+        border: 1px solid #e9edf2;
+        border-radius: 16px;
 
-                    {% endfor %}
+        overflow: hidden;
 
-                </tbody>
+        box-shadow:
+            0 4px 6px rgba(0, 0, 0, 0.02),
+            0 12px 30px rgba(0, 0, 0, 0.05);
+    }
 
-            </table>
+
+    /* ================================
+       CARD HEADER
+    ================================= */
+
+    .employees-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 20px 24px;
+
+        background: #ffffff;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    .employees-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .employees-card-title h5 {
+        margin: 0;
+
+        color: #111827;
+        font-size: 16px;
+        font-weight: 650;
+    }
+
+    .employee-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 28px;
+        height: 24px;
+
+        padding: 0 8px;
+
+        border-radius: 20px;
+
+        background: #eef4ff;
+        color: #0d6efd;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* ================================
+       TABLE
+    ================================= */
+
+    .employees-card-body {
+        padding: 0;
+    }
+
+    .employees-table {
+        width: 100%;
+        margin: 0;
+
+        vertical-align: middle;
+    }
+
+    .employees-table thead th {
+        padding: 14px 20px;
+
+        background: #f8fafc;
+        color: #64748b;
+
+        border: none;
+        border-bottom: 1px solid #e9edf2;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        white-space: nowrap;
+    }
+
+    .employees-table tbody td {
+        padding: 17px 20px;
+
+        border-bottom: 1px solid #f0f2f5;
+
+        color: #374151;
+        font-size: 14px;
+    }
+
+    .employees-table tbody tr {
+        transition:
+            background-color 0.18s ease,
+            transform 0.18s ease;
+    }
+
+    .employees-table tbody tr:hover {
+        background-color: #fafcff;
+    }
+
+    .employees-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* ================================
+       EMPLOYEE ID
+    ================================= */
+
+    .employee-id {
+        display: inline-flex;
+
+        padding: 5px 9px;
+
+        border-radius: 7px;
+
+        background: #f1f5f9;
+        color: #475569;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* ================================
+       EMPLOYEE NAME
+    ================================= */
+
+    .employee-name-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .employee-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 36px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background: #eef4ff;
+        color: #0d6efd;
+
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .employee-name {
+        color: #111827;
+        font-weight: 650;
+    }
+
+
+    /* ================================
+       DESIGNATION
+    ================================= */
+
+    .designation {
+        color: #6b7280;
+    }
+
+
+    /* ================================
+       SALARY
+    ================================= */
+
+    .salary {
+        color: #15803d;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+
+    /* ================================
+       ACTION BUTTONS
+    ================================= */
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        border-radius: 7px;
+
+        padding: 6px 11px;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        border: 1px solid transparent;
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+
+    /* View */
+
+    .view-btn {
+        color: #087990;
+        background: #e6faff;
+        border-color: #c7f2fa;
+    }
+
+    .view-btn:hover {
+        color: #ffffff;
+        background: #0dcaf0;
+        border-color: #0dcaf0;
+
+        box-shadow: 0 4px 10px rgba(13, 202, 240, 0.2);
+    }
+
+
+    /* Edit */
+
+    .edit-btn {
+        color: #946200;
+        background: #fff8e1;
+        border-color: #ffe69c;
+    }
+
+    .edit-btn:hover {
+        color: #212529;
+        background: #ffc107;
+        border-color: #ffc107;
+
+        box-shadow: 0 4px 10px rgba(255, 193, 7, 0.2);
+    }
+
+
+    /* Delete */
+
+    .delete-btn {
+        color: #b02a37;
+        background: #fff0f1;
+        border-color: #f5c2c7;
+    }
+
+    .delete-btn:hover {
+        color: #ffffff;
+        background: #dc3545;
+        border-color: #dc3545;
+
+        box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+    }
+
+
+    /* ================================
+       EMPTY STATE
+    ================================= */
+
+    .empty-state {
+        padding: 75px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 70px;
+        height: 70px;
+
+        margin: 0 auto 18px;
+
+        border-radius: 50%;
+
+        background: #f1f5f9;
+
+        font-size: 30px;
+    }
+
+    .empty-state h5 {
+        margin-bottom: 8px;
+
+        color: #111827;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 22px;
+    }
+
+
+    /* ================================
+       MOBILE
+    ================================= */
+
+    @media (max-width: 768px) {
+
+        .employees-page {
+            padding-top: 5px;
+        }
+
+        .employees-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .employees-title {
+            font-size: 1.7rem;
+        }
+
+        .add-employee-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .employees-card-header {
+            padding: 17px;
+        }
+
+        .employees-table thead th,
+        .employees-table tbody td {
+            padding: 13px 14px;
+        }
+
+        .actions {
+            min-width: 150px;
+        }
+
+        .action-btn {
+            margin-bottom: 2px;
+        }
+
+        .employee-avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+
+<div class="employees-page">
+
+    <!-- ================================
+         PAGE HEADER
+    ================================= -->
+
+    <div class="employees-header">
+
+        <div>
+
+            <h1 class="employees-title">
+                Employees
+            </h1>
+
+            <p class="employees-subtitle">
+                Manage employee information, salary details and records.
+            </p>
 
         </div>
 
-        {% else %}
 
-        <div class="alert alert-info">
-            No employees found.
+        <a
+            href="{% url 'employee_create' %}"
+            class="btn btn-primary add-employee-btn"
+        >
+            <span>+</span>
+            Add Employee
+        </a>
+
+    </div>
+
+
+    <!-- ================================
+         EMPLOYEE CARD
+    ================================= -->
+
+    <div class="employees-card">
+
+        <!-- Card Header -->
+
+        <div class="employees-card-header">
+
+            <div class="employees-card-title">
+
+                <h5>
+                    Employee Records
+                </h5>
+
+                {% if employees %}
+                    <span class="employee-count">
+                        {{ employees|length }}
+                    </span>
+                {% endif %}
+
+            </div>
+
         </div>
 
-        {% endif %}
+
+        <!-- Card Body -->
+
+        <div class="employees-card-body">
+
+            {% if employees %}
+
+            <div class="table-responsive">
+
+                <table class="table employees-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Employee ID
+                            </th>
+
+                            <th>
+                                Employee
+                            </th>
+
+                            <th>
+                                Designation
+                            </th>
+
+                            <th>
+                                Basic Salary
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for employee in employees %}
+
+                        <tr>
+
+                            <!-- Employee ID -->
+
+                            <td>
+
+                                <span class="employee-id">
+                                    {{ employee.employee_id }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Employee Name -->
+
+                            <td>
+
+                                <div class="employee-name-wrapper">
+
+                                    <div class="employee-avatar">
+                                        {{ employee.name|first|upper }}
+                                    </div>
+
+                                    <span class="employee-name">
+                                        {{ employee.name }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Designation -->
+
+                            <td>
+
+                                <span class="designation">
+                                    {{ employee.designation }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Salary -->
+
+                            <td>
+
+                                <span class="salary">
+                                    ₹{{ employee.basic_salary }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <a
+                                        href="{% url 'employee_detail' employee.id %}"
+                                        class="btn btn-sm action-btn view-btn"
+                                    >
+                                        View
+                                    </a>
+
+
+                                    <a
+                                        href="{% url 'employee_update' employee.id %}"
+                                        class="btn btn-sm action-btn edit-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+
+                                    <a
+                                        href="{% url 'employee_delete' employee.id %}"
+                                        class="btn btn-sm action-btn delete-btn"
+                                    >
+                                        Delete
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <!-- ================================
+                 EMPTY STATE
+            ================================= -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    👥
+                </div>
+
+                <h5>
+                    No Employees Found
+                </h5>
+
+                <p>
+                    You haven't added any employees yet.
+                </p>
+
+                <a
+                    href="{% url 'employee_create' %}"
+                    class="btn btn-primary add-employee-btn"
+                >
+                    <span>+</span>
+                    Add Your First Employee
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
 
     </div>
 
 </div>
 
 {% endblock %}
-

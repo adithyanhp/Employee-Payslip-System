@@ -274,5 +274,76 @@ Payslip - {{ payslip.employee.name }}
 </script>
 {% endif %}
 
+<style>
+    @media print {
+
+        @page {
+            size: A4;
+            margin: 8mm;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-size: 11px;
+        }
+
+        .no-print {
+            display: none !important;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        .card {
+            border: 1px solid #000 !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+        }
+
+        .card-body {
+            padding: 10px !important;
+        }
+
+        table {
+            margin-bottom: 8px !important;
+        }
+
+        th,
+        td {
+            padding: 4px 6px !important;
+            font-size: 10px !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-top: 4px !important;
+            margin-bottom: 4px !important;
+        }
+
+        p {
+            margin-bottom: 4px !important;
+        }
+
+        .row {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        .col,
+        [class*="col-"] {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+        }
+
+        * {
+            page-break-inside: avoid !important;
+        }
+    }
+</style>
+
 
 {% endblock %}

@@ -6,113 +6,689 @@ Payslip History
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<style>
+    /* =================================
+       PAGE
+    ================================= */
 
-    <h1>Payslip History</h1>
-
-    <a
-        href="{% url 'payslip_create' %}"
-        class="btn btn-primary"
-    >
-        + Generate Payslip
-    </a>
-
-</div>
+    .payslips-page {
+        padding: 10px 0 50px;
+    }
 
 
-<div class="card shadow-sm">
+    /* =================================
+       HEADER
+    ================================= */
 
-    <div class="card-body">
+    .payslips-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
 
-        {% if payslips %}
+    .payslips-title {
+        font-size: 2rem;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        color: #111827;
+        margin: 0;
+    }
 
-        <div class="table-responsive">
+    .payslips-subtitle {
+        color: #6b7280;
+        font-size: 14px;
+        margin: 6px 0 0;
+    }
 
-            <table class="table table-bordered table-hover align-middle">
 
-                <thead class="table-dark">
+    /* =================================
+       GENERATE BUTTON
+    ================================= */
 
-                    <tr>
-                        <th>Employee</th>
-                        <th>Employee ID</th>
-                        <th>Month</th>
-                        <th>Year</th>
-                        <th>Gross Salary</th>
-                        <th>Net Salary</th>
-                        <th>Actions</th>
-                    </tr>
+    .generate-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
 
-                </thead>
+        padding: 10px 17px;
 
-                <tbody>
+        border-radius: 10px;
+        border: none;
 
-                    {% for payslip in payslips %}
+        font-size: 14px;
+        font-weight: 600;
 
-                    <tr>
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
 
-                        <td>
-                            {{ payslip.employee.name }}
-                        </td>
+    .generate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.22);
+    }
 
-                        <td>
-                            {{ payslip.employee.employee_id }}
-                        </td>
 
-                        <td>
-                            {{ payslip.month_name }}
-                        </td>
+    /* =================================
+       MAIN CARD
+    ================================= */
 
-                        <td>
-                            {{ payslip.year }}
-                        </td>
+    .payslips-card {
+        background: #ffffff;
 
-                        <td>
-                            ₹{{ payslip.gross_salary }}
-                        </td>
+        border: 1px solid #e9edf2;
+        border-radius: 16px;
 
-                        <td class="fw-bold">
-                            ₹{{ payslip.net_salary }}
-                        </td>
+        overflow: hidden;
 
-                        <td>
+        box-shadow:
+            0 4px 6px rgba(0, 0, 0, 0.02),
+            0 12px 30px rgba(0, 0, 0, 0.05);
+    }
 
-                            <a
-                                href="{% url 'payslip_detail' payslip.id %}"
-                                class="btn btn-sm btn-info"
-                            >
-                                View
-                            </a>
 
-                            <a
-                                href="{% url 'payslip_detail' payslip.id %}?print=1"
-                                class="btn btn-sm btn-secondary"
-                            >
-                                Print
-                            </a>
+    /* =================================
+       CARD HEADER
+    ================================= */
 
-                        </td>
+    .payslips-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
-                    </tr>
+        padding: 20px 24px;
 
-                    {% endfor %}
+        background: #ffffff;
+        border-bottom: 1px solid #edf0f3;
+    }
 
-                </tbody>
+    .payslips-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
 
-            </table>
+    .payslips-card-title h5 {
+        margin: 0;
+
+        color: #111827;
+        font-size: 16px;
+        font-weight: 650;
+    }
+
+    .payslip-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 28px;
+        height: 24px;
+
+        padding: 0 8px;
+
+        border-radius: 20px;
+
+        background: #eef4ff;
+        color: #0d6efd;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* =================================
+       TABLE
+    ================================= */
+
+    .payslips-card-body {
+        padding: 0;
+    }
+
+    .payslips-table {
+        width: 100%;
+        margin: 0;
+
+        vertical-align: middle;
+    }
+
+    .payslips-table thead th {
+        padding: 14px 20px;
+
+        background: #f8fafc;
+        color: #64748b;
+
+        border: none;
+        border-bottom: 1px solid #e9edf2;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        white-space: nowrap;
+    }
+
+    .payslips-table tbody td {
+        padding: 17px 20px;
+
+        border-bottom: 1px solid #f0f2f5;
+
+        color: #374151;
+        font-size: 14px;
+    }
+
+    .payslips-table tbody tr {
+        transition: background-color 0.18s ease;
+    }
+
+    .payslips-table tbody tr:hover {
+        background-color: #fafcff;
+    }
+
+    .payslips-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* =================================
+       EMPLOYEE
+    ================================= */
+
+    .employee-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .employee-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 36px;
+
+        flex-shrink: 0;
+
+        border-radius: 50%;
+
+        background: #eef4ff;
+        color: #0d6efd;
+
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .employee-name {
+        color: #111827;
+        font-weight: 650;
+    }
+
+
+    /* =================================
+       EMPLOYEE ID
+    ================================= */
+
+    .employee-id {
+        display: inline-flex;
+
+        padding: 5px 9px;
+
+        border-radius: 7px;
+
+        background: #f1f5f9;
+        color: #475569;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    /* =================================
+       MONTH / YEAR
+    ================================= */
+
+    .month {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    .year {
+        color: #6b7280;
+    }
+
+
+    /* =================================
+       SALARY
+    ================================= */
+
+    .gross-salary {
+        color: #374151;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .net-salary {
+        color: #15803d;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+
+    /* =================================
+       ACTIONS
+    ================================= */
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 6px 11px;
+
+        border-radius: 7px;
+
+        font-size: 12px;
+        font-weight: 600;
+
+        border: 1px solid transparent;
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+
+    /* View */
+
+    .view-btn {
+        color: #087990;
+        background: #e6faff;
+        border-color: #c7f2fa;
+    }
+
+    .view-btn:hover {
+        color: #ffffff;
+        background: #0dcaf0;
+        border-color: #0dcaf0;
+
+        box-shadow: 0 4px 10px rgba(13, 202, 240, 0.2);
+    }
+
+
+    /* Print */
+
+    .print-btn {
+        color: #475569;
+        background: #f1f5f9;
+        border-color: #e2e8f0;
+    }
+
+    .print-btn:hover {
+        color: #ffffff;
+        background: #64748b;
+        border-color: #64748b;
+
+        box-shadow: 0 4px 10px rgba(100, 116, 139, 0.2);
+    }
+
+
+    /* =================================
+       EMPTY STATE
+    ================================= */
+
+    .empty-state {
+        padding: 75px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 70px;
+        height: 70px;
+
+        margin: 0 auto 18px;
+
+        border-radius: 50%;
+
+        background: #f1f5f9;
+
+        font-size: 30px;
+    }
+
+    .empty-state h5 {
+        margin-bottom: 8px;
+
+        color: #111827;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+        margin-bottom: 22px;
+    }
+
+
+    /* =================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width: 768px) {
+
+        .payslips-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+        }
+
+        .payslips-title {
+            font-size: 1.7rem;
+        }
+
+        .generate-btn {
+            width: 100%;
+        }
+
+        .payslips-card-header {
+            padding: 17px;
+        }
+
+        .payslips-table thead th,
+        .payslips-table tbody td {
+            padding: 13px 14px;
+        }
+
+        .actions {
+            min-width: 130px;
+        }
+
+        .employee-avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+
+<div class="payslips-page">
+
+    <!-- =================================
+         PAGE HEADER
+    ================================= -->
+
+    <div class="payslips-header">
+
+        <div>
+
+            <h1 class="payslips-title">
+                Payslip History
+            </h1>
+
+            <p class="payslips-subtitle">
+                View and manage previously generated employee payslips.
+            </p>
 
         </div>
 
-        {% else %}
 
-        <div class="alert alert-info">
-            No payslips have been generated yet.
+        <a
+            href="{% url 'payslip_create' %}"
+            class="btn btn-primary generate-btn"
+        >
+            <span>+</span>
+            Generate Payslip
+        </a>
+
+    </div>
+
+
+    <!-- =================================
+         PAYSLIP CARD
+    ================================= -->
+
+    <div class="payslips-card">
+
+        <!-- Card Header -->
+
+        <div class="payslips-card-header">
+
+            <div class="payslips-card-title">
+
+                <h5>
+                    Payslip Records
+                </h5>
+
+                {% if payslips %}
+
+                    <span class="payslip-count">
+                        {{ payslips|length }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
         </div>
 
-        {% endif %}
+
+        <!-- Card Body -->
+
+        <div class="payslips-card-body">
+
+            {% if payslips %}
+
+            <div class="table-responsive">
+
+                <table class="table payslips-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Employee
+                            </th>
+
+                            <th>
+                                Employee ID
+                            </th>
+
+                            <th>
+                                Month
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Gross Salary
+                            </th>
+
+                            <th>
+                                Net Salary
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for payslip in payslips %}
+
+                        <tr>
+
+                            <!-- Employee -->
+
+                            <td>
+
+                                <div class="employee-info">
+
+                                    <div class="employee-avatar">
+                                        {{ payslip.employee.name|first|upper }}
+                                    </div>
+
+                                    <span class="employee-name">
+                                        {{ payslip.employee.name }}
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Employee ID -->
+
+                            <td>
+
+                                <span class="employee-id">
+                                    {{ payslip.employee.employee_id }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Month -->
+
+                            <td>
+
+                                <span class="month">
+                                    {{ payslip.month_name }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Year -->
+
+                            <td>
+
+                                <span class="year">
+                                    {{ payslip.year }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Gross Salary -->
+
+                            <td>
+
+                                <span class="gross-salary">
+                                    ₹{{ payslip.gross_salary }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Net Salary -->
+
+                            <td>
+
+                                <span class="net-salary">
+                                    ₹{{ payslip.net_salary }}
+                                </span>
+
+                            </td>
+
+
+                            <!-- Actions -->
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <!-- View -->
+
+                                    <a
+                                        href="{% url 'payslip_detail' payslip.id %}"
+                                        class="btn btn-sm action-btn view-btn"
+                                    >
+                                        View
+                                    </a>
+
+
+                                    <!-- Print -->
+
+                                    <a
+                                        href="{% url 'payslip_detail' payslip.id %}?print=1"
+                                        class="btn btn-sm action-btn print-btn"
+                                    >
+                                        Print
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <!-- =================================
+                 EMPTY STATE
+            ================================= -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🧾
+                </div>
+
+                <h5>
+                    No Payslips Found
+                </h5>
+
+                <p>
+                    You haven't generated any payslips yet.
+                </p>
+
+                <a
+                    href="{% url 'payslip_create' %}"
+                    class="btn btn-primary generate-btn"
+                >
+                    <span>+</span>
+                    Generate Your First Payslip
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
 
     </div>
 
 </div>
 
 {% endblock %}
-

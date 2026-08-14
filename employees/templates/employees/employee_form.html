@@ -1,281 +1,857 @@
 {% extends "employees/base.html" %}
 
 {% block title %}
-Add Employee
+    {% if employee %}
+        Edit Employee
+    {% else %}
+        Add Employee
+    {% endif %}
 {% endblock %}
 
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<style>
 
-    <h1>
+    /* Page */
 
-        {% if employee %}
-            Edit Employee
-        {% else %}
-            Add Employee
-        {% endif %}
-
-    </h1>
-
-    <a
-        href="{% url 'employee_list' %}"
-        class="btn btn-secondary"
-    >
-        Back to Employees
-    </a>
-
-</div>
+    .employee-form-page {
+        padding: 20px 0 50px;
+    }
 
 
-<div class="card shadow-sm">
+    /* Header */
 
-    <div class="card-body">
+    .employee-form-header {
+        margin-bottom: 30px;
+    }
 
-        <form method="POST">
+    .employee-form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 6px;
+    }
 
-            {% csrf_token %}
+    .employee-form-subtitle {
+        color: #6c757d;
+        font-size: 14px;
+        margin: 0;
+    }
 
 
-            {% if form.non_field_errors %}
+    /* Main Card */
 
-                <div class="alert alert-danger">
-                    {{ form.non_field_errors }}
-                </div>
+    .employee-form-card {
+        max-width: 950px;
+        margin: 0 auto;
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    }
 
-            {% endif %}
+
+    /* Card Header */
+
+    .employee-form-card-header {
+        background: #212529;
+        color: #ffffff;
+        padding: 24px 30px;
+    }
+
+    .employee-form-card-header h4 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .employee-form-card-header p {
+        margin: 5px 0 0;
+        color: #adb5bd;
+        font-size: 14px;
+    }
 
 
-            <!-- Employee ID -->
+    /* Card Body */
 
-            <div class="mb-3">
+    .employee-form-card-body {
+        padding: 30px;
+    }
 
-                <label class="form-label">
-                    Employee ID
-                </label>
 
-                {{ form.employee_id }}
+    /* Section */
 
-                {% if form.employee_id.errors %}
-                    <div class="text-danger">
-                        {{ form.employee_id.errors }}
-                    </div>
-                {% endif %}
+    .form-section {
+        margin-bottom: 30px;
+    }
+
+    .form-section:last-of-type {
+        margin-bottom: 10px;
+    }
+
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .section-icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: #f1f3f5;
+        font-size: 18px;
+    }
+
+    .section-header h5 {
+        margin: 0;
+        font-weight: 650;
+        color: #212529;
+    }
+
+    .section-header p {
+        margin: 2px 0 0;
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+
+    /* Labels */
+
+    .form-label {
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 8px;
+    }
+
+    .required {
+        color: #dc3545;
+        margin-left: 3px;
+    }
+
+
+    /* Form Controls */
+
+    .employee-form-card .form-control {
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 11px 14px;
+        transition: all 0.2s ease;
+    }
+
+    .employee-form-card .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+    }
+
+
+    /* Form Groups */
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+
+    /* Error */
+
+    .field-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    .form-error {
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+
+    /* Help Text */
+
+    .form-help {
+        color: #6c757d;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+
+    /* Percentage Inputs */
+
+    .percentage-wrapper {
+        position: relative;
+    }
+
+    .percentage-wrapper .form-control {
+        padding-right: 40px;
+    }
+
+    .percentage-symbol {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        font-weight: 600;
+        pointer-events: none;
+    }
+
+
+    /* Footer */
+
+    .form-footer {
+        border-top: 1px solid #e9ecef;
+        margin-top: 10px;
+        padding-top: 25px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+
+    /* Buttons */
+
+    .employee-form-btn {
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .employee-form-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .save-btn {
+        box-shadow: 0 5px 15px rgba(13, 110, 253, 0.18);
+    }
+
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+
+        .employee-form-page {
+            padding: 10px 0 30px;
+        }
+
+        .employee-form-title {
+            font-size: 1.7rem;
+        }
+
+        .employee-form-card-body {
+            padding: 22px;
+        }
+
+        .employee-form-card-header {
+            padding: 22px;
+        }
+
+        .form-footer {
+            flex-direction: column-reverse;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .form-footer .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="employee-form-page">
+
+
+    <!-- Page Header -->
+
+    <div class="employee-form-header">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h1 class="employee-form-title">
+
+                    {% if employee %}
+                        Edit Employee
+                    {% else %}
+                        Add Employee
+                    {% endif %}
+
+                </h1>
+
+                <p class="employee-form-subtitle">
+
+                    {% if employee %}
+                        Update employee information and salary details.
+                    {% else %}
+                        Add a new employee to your payroll system.
+                    {% endif %}
+
+                </p>
 
             </div>
 
-
-            <!-- Employee Name -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Employee Name
-                </label>
-
-                {{ form.name }}
-
-                {% if form.name.errors %}
-                    <div class="text-danger">
-                        {{ form.name.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- Designation -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Designation
-                </label>
-
-                {{ form.designation }}
-
-                {% if form.designation.errors %}
-                    <div class="text-danger">
-                        {{ form.designation.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- Joining Date -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Joining Date
-                </label>
-
-                {{ form.joining_date }}
-
-                {% if form.joining_date.errors %}
-                    <div class="text-danger">
-                        {{ form.joining_date.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <hr>
-
-            <h5 class="mb-3">
-                Salary Details
-            </h5>
-
-
-            <!-- Basic Salary -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Basic Salary
-                </label>
-
-                {{ form.basic_salary }}
-
-                {% if form.basic_salary.errors %}
-                    <div class="text-danger">
-                        {{ form.basic_salary.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- HRA -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    HRA (%)
-                </label>
-
-                {{ form.hra_percentage }}
-
-                {% if form.hra_percentage.errors %}
-                    <div class="text-danger">
-                        {{ form.hra_percentage.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- DA -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    DA (%)
-                </label>
-
-                {{ form.da_percentage }}
-
-                {% if form.da_percentage.errors %}
-                    <div class="text-danger">
-                        {{ form.da_percentage.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- Other Allowance -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Other Allowance (%)
-                </label>
-
-                {{ form.other_allowance_percentage }}
-
-                {% if form.other_allowance_percentage.errors %}
-                    <div class="text-danger">
-                        {{ form.other_allowance_percentage.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <hr>
-
-            <h5 class="mb-3">
-                Deductions
-            </h5>
-
-
-            <!-- ESI -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    ESI (%)
-                </label>
-
-                {{ form.esi_percentage }}
-
-                {% if form.esi_percentage.errors %}
-                    <div class="text-danger">
-                        {{ form.esi_percentage.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <!-- PF -->
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    PF (%)
-                </label>
-
-                {{ form.pf_percentage }}
-
-                {% if form.pf_percentage.errors %}
-                    <div class="text-danger">
-                        {{ form.pf_percentage.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-
-
-            <button
-                type="submit"
-                class="btn btn-primary"
-            >
-
-                {% if employee %}
-                    Update Employee
-                {% else %}
-                    Save Employee
-                {% endif %}
-
-            </button>
 
             <a
                 href="{% url 'employee_list' %}"
-                class="btn btn-secondary"
+                class="btn btn-outline-secondary employee-form-btn"
             >
-                Cancel
+                Back to Employees
             </a>
 
-        </form>
+        </div>
+
+    </div>
+
+
+    <!-- Main Form Card -->
+
+    <div class="employee-form-card">
+
+
+        <!-- Card Header -->
+
+        <div class="employee-form-card-header">
+
+            <h4>
+
+                {% if employee %}
+                    Employee Information
+                {% else %}
+                    New Employee
+                {% endif %}
+
+            </h4>
+
+            <p>
+                Enter the employee's personal and salary information below.
+            </p>
+
+        </div>
+
+
+        <!-- Card Body -->
+
+        <div class="employee-form-card-body">
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- Non Field Errors -->
+
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger form-error">
+
+                        <strong>
+                            Please correct the following:
+                        </strong>
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ============================== -->
+                <!-- EMPLOYEE INFORMATION -->
+                <!-- ============================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-header">
+
+                        <div class="section-icon">
+                            👤
+                        </div>
+
+                        <div>
+
+                            <h5>
+                                Employee Information
+                            </h5>
+
+                            <p>
+                                Basic details about the employee
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+
+                        <!-- Employee ID -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.employee_id.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Employee ID
+                                    <span class="required">*</span>
+                                </label>
+
+                                {{ form.employee_id }}
+
+                                <div class="form-help">
+                                    Enter a unique employee identification number.
+                                </div>
+
+                                {% if form.employee_id.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.employee_id.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Employee Name -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.name.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Employee Name
+                                    <span class="required">*</span>
+                                </label>
+
+                                {{ form.name }}
+
+                                {% if form.name.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.name.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Designation -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.designation.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Designation
+                                    <span class="required">*</span>
+                                </label>
+
+                                {{ form.designation }}
+
+                                {% if form.designation.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.designation.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Joining Date -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.joining_date.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Joining Date
+                                    <span class="required">*</span>
+                                </label>
+
+                                {{ form.joining_date }}
+
+                                {% if form.joining_date.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.joining_date.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ============================== -->
+                <!-- SALARY DETAILS -->
+                <!-- ============================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-header">
+
+                        <div class="section-icon">
+                            💰
+                        </div>
+
+                        <div>
+
+                            <h5>
+                                Salary & Allowances
+                            </h5>
+
+                            <p>
+                                Configure the employee's salary structure
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+
+                        <!-- Basic Salary -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.basic_salary.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Basic Salary
+                                    <span class="required">*</span>
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₹
+                                    </span>
+
+                                    {{ form.basic_salary }}
+
+                                </div>
+
+                                {% if form.basic_salary.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.basic_salary.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- HRA -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.hra_percentage.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    HRA
+                                </label>
+
+                                <div class="percentage-wrapper">
+
+                                    {{ form.hra_percentage }}
+
+                                    <span class="percentage-symbol">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                {% if form.hra_percentage.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.hra_percentage.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DA -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.da_percentage.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Dearness Allowance (DA)
+                                </label>
+
+                                <div class="percentage-wrapper">
+
+                                    {{ form.da_percentage }}
+
+                                    <span class="percentage-symbol">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                {% if form.da_percentage.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.da_percentage.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Other Allowance -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.other_allowance_percentage.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Other Allowance
+                                </label>
+
+                                <div class="percentage-wrapper">
+
+                                    {{ form.other_allowance_percentage }}
+
+                                    <span class="percentage-symbol">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                {% if form.other_allowance_percentage.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.other_allowance_percentage.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ============================== -->
+                <!-- DEDUCTIONS -->
+                <!-- ============================== -->
+
+                <div class="form-section">
+
+
+                    <div class="section-header">
+
+                        <div class="section-icon">
+                            📉
+                        </div>
+
+                        <div>
+
+                            <h5>
+                                Deductions
+                            </h5>
+
+                            <p>
+                                Configure statutory salary deductions
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+
+                        <!-- ESI -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.esi_percentage.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    ESI
+                                </label>
+
+                                <div class="percentage-wrapper">
+
+                                    {{ form.esi_percentage }}
+
+                                    <span class="percentage-symbol">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                {% if form.esi_percentage.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.esi_percentage.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PF -->
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="{{ form.pf_percentage.id_for_label }}"
+                                    class="form-label"
+                                >
+                                    Provident Fund (PF)
+                                </label>
+
+                                <div class="percentage-wrapper">
+
+                                    {{ form.pf_percentage }}
+
+                                    <span class="percentage-symbol">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                {% if form.pf_percentage.errors %}
+
+                                    <div class="field-error">
+                                        {{ form.pf_percentage.errors }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ============================== -->
+                <!-- FORM ACTIONS -->
+                <!-- ============================== -->
+
+                <div class="form-footer">
+
+
+                    <a
+                        href="{% url 'employee_list' %}"
+                        class="btn btn-outline-secondary employee-form-btn"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary employee-form-btn save-btn"
+                    >
+
+                        {% if employee %}
+                            Update Employee
+                        {% else %}
+                            Save Employee
+                        {% endif %}
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </div>
 
     </div>
 
 </div>
 
 {% endblock %}
-

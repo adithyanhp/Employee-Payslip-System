@@ -7,253 +7,838 @@ Employee Details
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<style>
 
-    <h1>
-        Employee Details
-    </h1>
+    /* ================================
+       Page
+    ================================= */
 
-    <a
-        href="{% url 'employee_list' %}"
-        class="btn btn-secondary"
-    >
-        Back to Employees
-    </a>
-
-</div>
+    .employee-detail-page {
+        padding: 20px 0 50px;
+    }
 
 
-<div class="card shadow-sm">
+    /* ================================
+       Header
+    ================================= */
 
-    <div class="card-header">
-        <h4 class="mb-0">
-            {{ employee.name }}
-        </h4>
+    .employee-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 20px;
+    }
+
+    .employee-header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .employee-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #0d6efd, #6610f2);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+    }
+
+    .employee-header h1 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin: 0;
+        color: #212529;
+    }
+
+    .employee-header p {
+        margin: 4px 0 0;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .back-btn {
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-2px);
+    }
+
+
+    /* ================================
+       Main Cards
+    ================================= */
+
+    .detail-card {
+        border: none;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .detail-card-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #edf0f2;
+        background: #ffffff;
+    }
+
+    .detail-card-header h5 {
+        margin: 0;
+        font-weight: 650;
+        color: #212529;
+    }
+
+    .detail-card-header p {
+        margin: 5px 0 0;
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    .detail-card-body {
+        padding: 0;
+    }
+
+
+    /* ================================
+       Information Rows
+    ================================= */
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 24px;
+        border-bottom: 1px solid #f0f2f4;
+        gap: 20px;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .info-value {
+        color: #212529;
+        font-weight: 600;
+        text-align: right;
+        font-size: 14px;
+    }
+
+
+    /* ================================
+       Employee ID
+    ================================= */
+
+    .employee-id-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: #e7f1ff;
+        color: #0d6efd;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+    /* ================================
+       Salary
+    ================================= */
+
+    .salary-highlight {
+        color: #198754;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .percentage-badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 7px;
+        background: #f1f3f5;
+        color: #343a40;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+
+    /* ================================
+       Action Buttons
+    ================================= */
+
+    .employee-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .employee-action-btn {
+        border-radius: 9px;
+        padding: 9px 16px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .employee-action-btn:hover {
+        transform: translateY(-2px);
+    }
+
+
+    /* ================================
+       Payslip Section
+    ================================= */
+
+    .payslip-section {
+        margin-top: 40px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h4 {
+        margin: 0;
+        font-weight: 700;
+        color: #212529;
+    }
+
+    .section-heading p {
+        margin: 4px 0 0;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+
+    /* ================================
+       Payslip Card
+    ================================= */
+
+    .payslip-card {
+        border: none;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+    }
+
+
+    /* ================================
+       Payslip Table
+    ================================= */
+
+    .payslip-table {
+        margin: 0;
+        vertical-align: middle;
+    }
+
+    .payslip-table thead th {
+        background: #212529;
+        color: #ffffff;
+        border: none;
+        padding: 15px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .payslip-table tbody td {
+        padding: 15px 18px;
+        border-color: #edf0f2;
+        font-size: 14px;
+    }
+
+    .payslip-table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+    .payslip-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+
+    /* ================================
+       Salary Values
+    ================================= */
+
+    .gross-salary {
+        font-weight: 600;
+        color: #343a40;
+        white-space: nowrap;
+    }
+
+    .deduction {
+        font-weight: 600;
+        color: #dc3545;
+        white-space: nowrap;
+    }
+
+    .net-salary {
+        font-weight: 700;
+        color: #198754;
+        white-space: nowrap;
+    }
+
+
+    /* ================================
+       Payslip Buttons
+    ================================= */
+
+    .payslip-btn {
+        border-radius: 7px;
+        padding: 6px 11px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-right: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .payslip-btn:hover {
+        transform: translateY(-1px);
+    }
+
+
+    /* ================================
+       Empty State
+    ================================= */
+
+    .empty-payslip {
+        text-align: center;
+        padding: 55px 20px;
+    }
+
+    .empty-payslip-icon {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: #f1f3f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+    }
+
+    .empty-payslip h5 {
+        font-weight: 650;
+        margin-bottom: 6px;
+    }
+
+    .empty-payslip p {
+        color: #6c757d;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+
+    /* ================================
+       Responsive
+    ================================= */
+
+    @media (max-width: 768px) {
+
+        .employee-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .employee-header-left {
+            width: 100%;
+        }
+
+        .back-btn {
+            width: 100%;
+        }
+
+        .employee-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .info-row {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-value {
+            text-align: left;
+        }
+
+        .employee-actions {
+            flex-direction: column;
+        }
+
+        .employee-action-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="employee-detail-page">
+
+
+    <!-- ================================
+         Employee Header
+    ================================= -->
+
+    <div class="employee-header">
+
+        <div class="employee-header-left">
+
+            <div class="employee-avatar">
+                {{ employee.name|first|upper }}
+            </div>
+
+            <div>
+
+                <h1>
+                    {{ employee.name }}
+                </h1>
+
+                <p>
+                    {{ employee.designation }}
+                    ·
+                    {{ employee.employee_id }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="{% url 'employee_list' %}"
+            class="btn btn-secondary back-btn"
+        >
+            ← Back to Employees
+        </a>
+
     </div>
 
 
-    <div class="card-body">
 
-        <div class="row">
+    <!-- ================================
+         Employee & Salary Information
+    ================================= -->
 
-            <!-- Employee Information -->
+    <div class="row g-4">
 
-            <div class="col-md-6">
 
-                <h5 class="mb-3">
-                    Employee Information
-                </h5>
+        <!-- Employee Information -->
 
-                <table class="table table-bordered">
+        <div class="col-lg-6">
 
-                    <tr>
-                        <th>Employee ID</th>
-                        <td>
+            <div class="detail-card">
+
+                <div class="detail-card-header">
+
+                    <h5>
+                        Employee Information
+                    </h5>
+
+                    <p>
+                        Personal and employment details
+                    </p>
+
+                </div>
+
+
+                <div class="detail-card-body">
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Employee ID
+                        </span>
+
+                        <span class="employee-id-badge">
                             {{ employee.employee_id }}
-                        </td>
-                    </tr>
+                        </span>
 
-                    <tr>
-                        <th>Name</th>
-                        <td>
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Full Name
+                        </span>
+
+                        <span class="info-value">
                             {{ employee.name }}
-                        </td>
-                    </tr>
+                        </span>
 
-                    <tr>
-                        <th>Designation</th>
-                        <td>
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Designation
+                        </span>
+
+                        <span class="info-value">
                             {{ employee.designation }}
-                        </td>
-                    </tr>
+                        </span>
 
-                    <tr>
-                        <th>Joining Date</th>
-                        <td>
-                            {{ employee.joining_date }}
-                        </td>
-                    </tr>
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Joining Date
+                        </span>
+
+                        <span class="info-value">
+                            {{ employee.joining_date|date:"d F Y" }}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================
+             Salary Information
+        ================================= -->
+
+        <div class="col-lg-6">
+
+            <div class="detail-card">
+
+                <div class="detail-card-header">
+
+                    <h5>
+                        Salary Structure
+                    </h5>
+
+                    <p>
+                        Employee salary and deduction percentages
+                    </p>
+
+                </div>
+
+
+                <div class="detail-card-body">
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Basic Salary
+                        </span>
+
+                        <span class="salary-highlight">
+                            ₹{{ employee.basic_salary }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            HRA
+                        </span>
+
+                        <span class="percentage-badge">
+                            {{ employee.hra_percentage }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            DA
+                        </span>
+
+                        <span class="percentage-badge">
+                            {{ employee.da_percentage }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Other Allowance
+                        </span>
+
+                        <span class="percentage-badge">
+                            {{ employee.other_allowance_percentage }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            ESI
+                        </span>
+
+                        <span class="percentage-badge">
+                            {{ employee.esi_percentage }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            PF
+                        </span>
+
+                        <span class="percentage-badge">
+                            {{ employee.pf_percentage }}%
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================
+         Employee Actions
+    ================================= -->
+
+    <div class="employee-actions">
+
+        <a
+            href="{% url 'employee_update' employee.id %}"
+            class="btn btn-warning employee-action-btn"
+        >
+            ✏ Edit Employee
+        </a>
+
+
+        <a
+            href="{% url 'employee_delete' employee.id %}"
+            class="btn btn-danger employee-action-btn"
+        >
+            🗑 Delete Employee
+        </a>
+
+    </div>
+
+
+
+    <!-- ================================
+         Payslip History
+    ================================= -->
+
+    <div class="payslip-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h4>
+                    Payslip History
+                </h4>
+
+                <p>
+                    Previously generated payslips for {{ employee.name }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="payslip-card">
+
+            {% if payslips %}
+
+            <div class="table-responsive">
+
+                <table class="table payslip-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Month
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Gross Salary
+                            </th>
+
+                            <th>
+                                Deductions
+                            </th>
+
+                            <th>
+                                Net Salary
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for payslip in payslips %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ payslip.month_name }}
+                                </strong>
+                            </td>
+
+
+                            <td>
+                                {{ payslip.year }}
+                            </td>
+
+
+                            <td>
+
+                                <span class="gross-salary">
+                                    ₹{{ payslip.gross_salary }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="deduction">
+                                    ₹{{ payslip.total_deductions }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="net-salary">
+                                    ₹{{ payslip.net_salary }}
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+                                    href="{% url 'payslip_detail' payslip.id %}"
+                                    class="btn btn-sm btn-info payslip-btn"
+                                >
+                                    View
+                                </a>
+
+
+                                <a
+                                    href="{% url 'payslip_detail' payslip.id %}?print=1"
+                                    class="btn btn-sm btn-secondary payslip-btn"
+                                >
+                                    Print
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
 
                 </table>
 
             </div>
 
 
-            <!-- Salary Information -->
+            {% else %}
 
-            <div class="col-md-6">
 
-                <h5 class="mb-3">
-                    Salary Information
+            <!-- Empty State -->
+
+            <div class="empty-payslip">
+
+                <div class="empty-payslip-icon">
+                    🧾
+                </div>
+
+                <h5>
+                    No Payslips Yet
                 </h5>
 
-                <table class="table table-bordered">
+                <p>
+                    No payslips have been generated for this employee.
+                </p>
 
-                    <tr>
-                        <th>Basic Salary</th>
-                        <td>
-                            ₹{{ employee.basic_salary }}
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>HRA</th>
-                        <td>
-                            {{ employee.hra_percentage }}%
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>DA</th>
-                        <td>
-                            {{ employee.da_percentage }}%
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>Other Allowance</th>
-                        <td>
-                            {{ employee.other_allowance_percentage }}%
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>ESI</th>
-                        <td>
-                            {{ employee.esi_percentage }}%
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <th>PF</th>
-                        <td>
-                            {{ employee.pf_percentage }}%
-                        </td>
-                    </tr>
-
-                </table>
+                <a
+                    href="{% url 'payslip_create' %}"
+                    class="btn btn-primary"
+                >
+                    + Generate Payslip
+                </a>
 
             </div>
 
-        </div>
 
-
-        <hr>
-
-
-        <div class="mt-3">
-
-            <a
-                href="{% url 'employee_update' employee.id %}"
-                class="btn btn-warning"
-            >
-                Edit Employee
-            </a>
-
-            <a
-                href="{% url 'employee_delete' employee.id %}"
-                class="btn btn-danger"
-            >
-                Delete Employee
-            </a>
+            {% endif %}
 
         </div>
 
     </div>
 
-</div>
-
-<hr>
-
-<div class="mt-4">
-
-    <h4 class="mb-3">
-        Payslip History
-    </h4>
-
-    {% if payslips %}
-
-    <div class="table-responsive">
-
-        <table class="table table-bordered table-hover">
-
-            <thead class="table-dark">
-
-                <tr>
-                    <th>Month</th>
-                    <th>Year</th>
-                    <th>Gross Salary</th>
-                    <th>Total Deductions</th>
-                    <th>Net Salary</th>
-                    <th>Actions</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                {% for payslip in payslips %}
-
-                <tr>
-
-                    <td>
-                        {{ payslip.month_name }}
-                    </td>
-
-                    <td>
-                        {{ payslip.year }}
-                    </td>
-
-                    <td>
-                        ₹{{ payslip.gross_salary }}
-                    </td>
-
-                    <td>
-                        ₹{{ payslip.total_deductions }}
-                    </td>
-
-                    <td class="fw-bold">
-                        ₹{{ payslip.net_salary }}
-                    </td>
-
-                    <td>
-
-                        <a
-                            href="{% url 'payslip_detail' payslip.id %}"
-                            class="btn btn-sm btn-info"
-                        >
-                            View
-                        </a>
-
-                        <a
-                            href="{% url 'payslip_detail' payslip.id %}"
-                            target="_blank"
-                            class="btn btn-sm btn-secondary"
-                        >
-                            Print
-                        </a>
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    {% else %}
-
-    <div class="alert alert-info">
-        No payslips generated for this employee.
-    </div>
-
-    {% endif %}
 
 </div>
 
 {% endblock %}
-
